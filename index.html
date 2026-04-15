@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+
+<style>
+
+/* ================= GLOBAL ================= */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#0f0f0f;
+color:white;
+}
+
+/* ================= LOADER ================= */
+#loader{
+position:fixed;
+width:100%;
+height:100%;
+background:#0f0f0f;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+color:#00ffcc;
+font-size:20px;
+}
+
+/* ================= NAVBAR ================= */
+nav{
+position:fixed;
+top:0;
+width:100%;
+background:rgba(0,0,0,0.4);
+backdrop-filter:blur(10px);
+padding:15px;
+text-align:center;
+z-index:1000;
+}
+
+nav a{
+color:white;
+margin:0 15px;
+text-decoration:none;
+font-size:18px;
+transition:0.3s;
+}
+
+nav a:hover,
+nav a.active{
+color:#00ffcc;
+border-bottom:2px solid #00ffcc;
+}
+
+/* ================= SECTIONS ANIMATION ================= */
+section{
+padding:80px 20px;
+opacity:0;
+transform:translateY(40px);
+transition:0.8s ease;
+}
+
+section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* ================= ABOUT ================= */
+.about{
+height:100vh;
+background:url('back.jpeg') center/cover no-repeat;
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+}
+
+.overlay{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+}
+
+.container{
+position:relative;
+display:flex;
+align-items:center;
+gap:40px;
+max-width:1100px;
+padding:20px;
+}
+
+.profile img{
+width:220px;
+height:220px;
+border-radius:50%;
+border:4px solid #00ffcc;
+object-fit:cover;
+}
+
+.info h1{
+font-size:40px;
+color:#00ffcc;
+}
+
+.info h3{
+font-size:22px;
+margin:10px 0;
+}
+
+.info p{
+max-width:500px;
+line-height:1.6;
+color:#ccc;
+margin-bottom:15px;
+}
+
+.skills span{
+display:inline-block;
+background:rgba(255,255,255,0.05);
+border:1px solid #00ffcc;
+padding:6px 12px;
+margin:5px;
+border-radius:20px;
+font-size:14px;
+}
+
+.social img{
+width:35px;
+height:35px;
+margin-right:8px;
+transition:0.3s;
+}
+
+.social img:hover{
+transform:scale(1.2);
+}
+
+/* ================= CERTIFICATES (HOVER STYLE) ================= */
+.certificates{
+text-align:center;
+}
+
+.certificates h2{
+font-size:40px;
+margin-bottom:40px;
+color:#00ffcc;
+}
+
+.cert-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+gap:20px;
+max-width:1200px;
+margin:auto;
+}
+
+.certificates .card{
+position:relative;
+overflow:hidden;
+border-radius:15px;
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(0,255,204,0.3);
+transition:0.4s;
+}
+
+.certificates .card img{
+width:100%;
+height:160px;
+object-fit:cover;
+display:block;
+transition:0.4s;
+}
+
+.certificates .card:hover img{
+transform:scale(1.1);
+}
+
+.certificates .overlay{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.75);
+display:flex;
+justify-content:center;
+align-items:center;
+opacity:0;
+transition:0.4s;
+padding:10px;
+text-align:center;
+}
+
+.certificates .card:hover .overlay{
+opacity:1;
+}
+
+.certificates .overlay p{
+color:#00ffcc;
+font-size:13px;
+line-height:1.4;
+}
+
+/* ================= PROJECTS ================= */
+.projects{
+text-align:center;
+}
+
+.projects h2{
+font-size:40px;
+margin-bottom:40px;
+color:#00ffcc;
+}
+
+.projects-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+gap:20px;
+max-width:1200px;
+margin:auto;
+}
+
+.project-card{
+position:relative;
+border-radius:15px;
+overflow:hidden;
+cursor:pointer;
+border:1px solid rgba(0,255,204,0.3);
+transition:0.4s;
+}
+
+.project-card img{
+width:100%;
+height:220px;
+object-fit:cover;
+transition:0.4s;
+}
+
+.project-card:hover img{
+transform:scale(1.1);
+}
+
+.layer{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.75);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+opacity:0;
+transition:0.4s;
+padding:10px;
+text-align:center;
+}
+
+.project-card:hover .layer{
+opacity:1;
+}
+
+.layer h3{
+color:#00ffcc;
+margin-bottom:10px;
+font-size:18px;
+}
+
+.layer p{
+font-size:13px;
+color:#ccc;
+}
+/* ================= VISITS ================= */
+.visits{
+text-align:center;
+}
+
+.visits h2{
+font-size:40px;
+margin-bottom:40px;
+color:#00ffcc;
+text-align:center;
+text-transform:capitalize;
+}
+
+/* reuse same grid/card styles */
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+.container{
+flex-direction:column;
+text-align:center;
+}
+
+.info h1{
+font-size:30px;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">Loading Portfolio...</div>
+
+<!-- NAVBAR -->
+<nav>
+<a href="#about">About</a>
+<a href="#cert">Certificates</a>
+<a href="#projects">Projects</a>
+<a href="#visits">Visits</a>
+</nav>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+
+<div class="overlay"></div>
+
+<div class="container">
+
+<div class="profile">
+<img src="my.jpeg">
+</div>
+
+<div class="info">
+
+<h1>Ahmed Mohamed Ahmed</h1>
+
+<h3>Renewable Energy | Wind Power Engineer</h3>
+
+<p>
+Third-year Renewable Energy Engineering student at Delta Technological University, specializing in Wind Power.
+Passionate about sustainable energy systems, engineering design, and modern technologies.
+</p>
+
+<div class="skills">
+<span>HTML</span>
+<span>SolidWorks</span>
+<span>Marketing</span>
+<span>Microsoft Office</span>
+<span>Unreal Engine</span>
+<span>Web Design</span>
+</div>
+
+<div class="social">
+<a href="https://www.facebook.com/share/1CSmpMQo54/"><img src="f.jpeg"></a>
+<a href="https://wa.me/+201212223761"><img src="w.jpeg"></a>
+<a href="https://www.linkedin.com/in/ahmed-morad-64b7b52a5?utm_source=share_via&utm_content=profile&utm_medium=member_android"><img src="l.jpeg"></a>
+<a href="https://www.instagram.com/ahm7d_morad?igsh=MWY0NTQ1OWxwdWxzZw=="><img src="i.jpeg"></a>
+<a href="mailto:ahmedmorad12223761@gmail.com"><img src="g.jpeg"></a>
+<a href="https://github.com/morad1615"><img src="ge.jpg"></a>
+  
+
+  
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CERTIFICATES -->
+<section id="cert" class="certificates">
+
+<h2>Certificates</h2>
+
+<div class="projects-grid">
+
+<div class="project-card"><img src="1.jpeg"><div class="layer"><h3>Creativa Benha Training</h3><p>This Is A Certificate For Completing A Training Course And Developing A Final Project For A Potential Startup From Creativa Benha.</p></div></div>
+
+<div class="project-card"><img src="2.jpeg"><div class="layer"><h3>JET Solar Academy Internship</h3><p>This Is A Certificate Of Attendance For An Internship Program On Solar Systems, From Manufacturing To Design And Installation, From JET Solar Academy.</p></div></div>
+
+<div class="project-card"><img src="3.jpeg"><div class="layer"><h3>Hult Prize Campus Director</h3><p>This Is A Certificate Of Excellence For Active Participation As A Campus Director In The Hult Prize Competition From Delta Technological University.</p></div></div>
+
+<div class="project-card"><img src="4.jpeg"><div class="layer"><h3>Hult Prize Vice Campus Award</h3><p>This Is An Award Plaque Of Excellence And Active Participation As Vice Campus In The Hult Prize Competition At Delta Technological University, For The Second Consecutive Year.</p></div></div>
+
+<div class="project-card"><img src="5.jpeg"><div class="layer"><h3>PLC Introduction Workshop</h3><p>This Is A Certificate Of Attendance For A Workshop On Introduction To PLC Systems From MEGAverse.</p></div></div>
+
+<div class="project-card"><img src="6.jpeg"><div class="layer"><h3>PLC Training Program</h3><p>This Is A Certificate Of Completion For A Training Program On PLC Systems And Industrial Applications From LUCID.</p></div></div>
+
+<div class="project-card"><img src="7.jpeg"><div class="layer"><h3>AI & Project Management Webinar</h3><p>This Is A Certificate Of Participation For A Webinar About Modern Project Management And Artificial Intelligence Applications From Lrnrs Academy.</p></div></div>
+
+<div class="project-card"><img src="8.jpeg"><div class="layer"><h3>Google AI Productivity Course</h3><p>This Is A Certificate Of Training Completion For A Course On Boosting Productivity With AI From Google.</p></div></div>
+
+<div class="project-card"><img src="9.jpeg"><div class="layer"><h3>PECB AI Webinar</h3><p>This Is An Attestation Of Attendance For A Webinar On The AI Advantage And Future Skills From PECB.</p></div></div>
+
+<div class="project-card"><img src="10.jpeg"><div class="layer"><h3>Agile Project Management</h3><p>This Is A Certificate Of Completion For An Online Course On Agile Project Management From HP LIFE.</p></div></div>
+
+<div class="project-card"><img src="11.jpeg"><div class="layer"><h3>Critical Thinking in AI Era</h3><p>This Is A Certificate Of Completion For An Online Course On Critical Thinking In The AI Era From HP LIFE.</p></div></div>
+
+<div class="project-card"><img src="12.jpeg"><div class="layer"><h3>Freelancing & AI Skills</h3><p>This Is A Certificate Of Achievement For Completing An Online Course On Freelancing Strategies And AI From Alhababi Business.</p></div></div>
+
+<div class="project-card"><img src="13.jpeg"><div class="layer"><h3>Wind Tech Master Class</h3><p>This Is A Certificate Of Attendance For A Wind Tech Master Class Workshop From Ventus Academy.</p></div></div>
+
+<div class="project-card"><img src="14.jpeg"><div class="layer"><h3>FMAA Orientation Webinar</h3><p>This Is A Certificate Of Attendance For An FMAA Orientation Webinar From Financing Tracks.</p></div></div>
+
+<div class="project-card"><img src="15.jpeg"><div class="layer"><h3>Communication Skills Webinar</h3><p>This Is A Certificate Of Attendance For A Webinar About Developing And Unlocking Communication Skills From Engineering Tracks.</p></div></div>
+
+<div class="project-card"><img src="16.jpeg"><div class="layer"><h3>LEED Green Programs Webinar</h3><p>This Is A Certificate Of Attendance For A Webinar About The Future Of Green Programs And LEED Certification From Engineering Tracks.</p></div></div>
+
+<div class="project-card"><img src="17.jpeg"><div class="layer"><h3>Oil Analysis & MLA Path</h3><p>This Is A Certificate Of Attendance For A Webinar About Oil Analysis And The Path To MLA Certification From Engineering Tracks.</p></div></div>
+
+</div>
+
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="projects">
+
+<h2>Projects</h2>
+
+<div class="projects-grid">
+
+<div class="project-card"><img src="18.jpeg"><div class="layer"><h3>Wind Turbine Design</h3><p>My Design Of A Three-Blade Horizontal Axis Wind Turbine Using SolidWorks.</p></div></div>
+<div class="project-card"><img src="19.jpeg"><div class="layer"><h3>Drone Frame</h3><p> My Design Of A Hexacopter Drone Frame Using SolidWorks</p></div></div>
+<div class="project-card"><img src="20.jpeg"><div class="layer"><h3>Savonius Turbine</h3><p>My Design Of The Savonius Vertical Axis Wind Turbine Using SolidWorks</p></div></div>
+<div class="project-card"><img src="21.jpeg"><div class="layer"><h3>Wind System Model</h3><p>MATLAB/Simulink model of a wind energy conversion system, illustrating a wind turbine driving an induction generator connected to a three-phase power grid.</p></div></div>
+<div class="project-card"><img src="22.jpeg"><div class="layer"><h3>Wind Simulation</h3><p>MATLAB/Simulink model of a wind energy conversion system, illustrating a wind turbine driving an induction generator connected to a three-phase power grid.</p></div></div>
+<div class="project-card"><img src="23.jpeg"><div class="layer"><h3>DC Motor Model</h3><p>MATLAB/Simulink model comparing the mathematical block diagram and the physical representation of a DC motor to analyze speed, armature current, and electrical torque.</p></div></div>
+<div class="project-card"><img src="24.jpeg"><div class="layer"><h3>Hult Prize Website</h3><p>My First Web Development And Design Project, The Official Website For The Hult Prize Competition At Delta Technological University.</p></div></div>
+<div class="project-card"><img src="25.jpeg"><div class="layer"><h3>Drone Website</h3><p>My Second Web Development Project, The Official Website For The "Al-Salam Firefighting Drone" Project At Delta Technological University.</p></div></div>
+<div class="project-card"><img src="27.jpeg"><div class="layer"><h3>My Portfolio Website</h3><p>A full responsive personal portfolio built with HTML, CSS & JS”</p></div></div>
+<div class="project-card"><img src="26.jpeg"><div class="layer"><h3>Graduation Project</h3><p>Holding my graduation project booklet with pride.</p></div></div>
+
+</div>
+
+</section>
+
+<!-- VISITS -->
+<section id="visits" class="visits">
+
+<h2>Visits</h2>
+
+<div class="projects-grid">
+
+<div class="project-card">
+<img src="v1.jpeg">
+<div class="layer">
+<h3>Jet Solar Academy</h3>
+<p>Field visit bridging academic learning with renewable energy practice.</p>
+</div>
+</div>
+
+<div class="project-card">
+<img src="v2.jpeg">
+<div class="layer">
+<h3>Creativa Hub</h3>
+<p>Digital Egypt Innovation Hub at Benha University.</p>
+</div>
+</div>
+
+<div class="project-card">
+<img src="v3.jpeg">
+<div class="layer">
+<h3>Egypt Energy 2024</h3>
+<p>First participation in Egypt Energy exhibition.</p>
+</div>
+</div>
+
+<div class="project-card">
+<img src="v4.jpeg">
+<div class="layer">
+<h3>Egypt Energy 2025</h3>
+<p>Second participation in Egypt Energy exhibition.</p>
+</div>
+</div>
+
+<div class="project-card">
+<img src="v5.jpeg">
+<div class="layer">
+<h3>Maersk HQ</h3>
+<p>Presented project idea for funding opportunity.</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- JS -->
+<script>
+
+window.onload = function(){
+document.getElementById("loader").style.display = "none";
+};
+
+const sections = document.querySelectorAll("section");
+
+window.addEventListener("scroll", () => {
+sections.forEach(sec => {
+if(scrollY > sec.offsetTop - 400){
+sec.classList.add("show");
+}
+});
+});
+
+const links = document.querySelectorAll("nav a");
+
+window.addEventListener("scroll", () => {
+let current = "";
+
+sections.forEach(sec => {
+if(scrollY >= sec.offsetTop - 200){
+current = sec.id;
+}
+});
+
+links.forEach(link => {
+link.classList.remove("active");
+if(link.getAttribute("href") === "#" + current){
+link.classList.add("active");
+}
+});
+});
+
+</script>
+
+</body>
+</html>
